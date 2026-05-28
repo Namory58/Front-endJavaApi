@@ -40,3 +40,28 @@ Une fois que le terminal affiche que la compilation est réussie (Compiled succe
 👉 http://localhost:4200
 
 L'application se mettra à jour (rechargement automatique) à chaque fois que tu modifieras et sauvegarderas ton code dans VS Code.
+
+# Probleme 
+Lorsqu'un produit est en commande il ne peut pas être supprimer . 
+
+# Fonctionnalités de l’application
+1. * **Utilisateurs**
+
+Authentification
+Inscription utilisateur (Register)
+Connexion utilisateur (Login)
+Page d’accueil : Liste des produits , Recherche de produits
+Filtres par catégorie
+Détail d’un produit
+Espace utilisateur 
+Passage de commandes
+
+2. * **Adminitrateurs**
+Gestion du profil utilisateur (Admin ou user) 
+Historique des commandes
+Tableau de bord avec statistiques (voir les commande en rupture de stock)
+Gestion des produits (CRUD complet)
+Gestion des utilisateurs 
+Liste des utilisateurs
+Visualisation des commandes
+Import massif des produits au format JSON
