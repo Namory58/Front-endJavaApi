@@ -1,0 +1,89 @@
+/* --- Structure de la Modale --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000; backdrop-filter: blur(2px);
+}
+
+.modal-container {
+    background: white; padding: 1.5rem; border-radius: 12px;
+    width: 90%; max-width: 450px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.3s ease-out;
+    box-sizing: border-box; /* Évite les débordements */
+}
+
+.modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1rem;
+}
+
+/* --- Bouton Fermer (X) --- */
+.btn-close {
+    background: none; border: none; font-size: 1.5rem;
+    cursor: pointer; color: #b2bec3; transition: color 0.2s ease;
+    padding: 0; line-height: 1; /* Reset pour alignement parfait */
+}
+
+.btn-close:hover {
+    color: #d63031;
+}
+
+/* --- Boutons de Base --- */
+button {
+    padding: 0.6rem 1.2rem; border-radius: 6px;
+    border: none; cursor: pointer; font-weight: 600; 
+    transition: 0.2s;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* --- Actions Spécifiques --- */
+.btn-danger {
+    background: #d63031;
+    color: white;
+}
+.btn-danger:hover { background: #b32626; }
+
+.btn-success {
+    background: #00b894;
+    color: white;
+}
+.btn-success:hover:not(:disabled) { background: #00a383; }
+.btn-success:disabled {
+    opacity: 0.5; cursor: not-allowed;
+}
+
+/* --- Footer Centré --- */
+.modal-footer {
+    display: flex;
+    flex-direction: row;     /* Force l'alignement horizontal */
+    justify-content: center; /* Centre le bouton */
+    align-items: center; 
+    gap: 12px;
+    margin-top: 1.5rem;
+    width: 100%;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.form-select {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #dfe6e9;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #2d3436;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+}
+
+.form-select:focus {
+    border-color: #00b894;
+    box-shadow: 0 0 0 2px rgba(0, 184, 148, 0.1);
+}

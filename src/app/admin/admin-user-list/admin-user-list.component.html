@@ -1,0 +1,87 @@
+<div class="kpi-container">
+    <div class="alert alert-success" *ngIf="messageSucces">
+        <i class="fas fa-check-circle"></i> {{ messageSucces }}
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon admin-bg">
+            <i class="fas fa-user-shield"></i>
+        </div>
+        <div class="kpi-info">
+            <h3>{{ countAdmins() }}</h3>
+            <p>Administrateurs</p>
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-icon user-bg">
+            <i class="fas fa-users"></i>
+        </div>
+        <div class="kpi-info">
+            <h3>{{ countStandardUsers() }}</h3>
+            <p>Utilisateurs Standard</p>
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-icon total-bg">
+            <i class="fas fa-database"></i>
+        </div>
+        <div class="kpi-info">
+            <h3>{{ users.length }}</h3>
+            <p>Total Utilisateurs</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Utilisateur</th>
+                <th>Email</th>
+                <th>Enable</th>
+                <th>Rôle</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let user of users" [class.highlight-admin]="user.id == currentAdminId">
+                <td>{{ user.id }}</td>
+                <td>
+                    {{ user.username }}
+                    <span *ngIf="user.id == currentAdminId" class="badge-me">Moi</span>
+                </td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.enabled }}</td>
+                <td>
+                    <span *ngFor="let role of user.roles; let last = last">
+                        {{ role.authority }}{{ !last ? ', ' : '' }}
+                    </span>
+                </td>
+                <td class="actions-cell">
+                    <button class="btn-icon edit" (click)="onEdit(user)" title="Modifier">
+                        <i class="fas fa-user-edit"></i>
+                    </button>
+
+                    <button *ngIf="user.id != currentAdminId" class="btn-icon delete" (click)="onDelete(user.id)"
+                        title="Supprimer">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<app-confirmation-admin-delete [isOpen]="showDeleteModal" title="Suppression d'utilisateur"
+    message="Voulez-vous vraiment supprimer cet utilisateur ? Cette action est irréversible." confirmText="Supprimer"
+    cancelText="Annuler" [isDanger]="true" (confirmed)="handleConfirmDelete()" (closed)="closeModal()">
+</app-confirmation-admin-delete>
+<app-user-edit-modal 
+    [isOpen]="isEditModalOpen" 
+    [user]="selectedUser"
+    [roles]="rolesList" 
+    (closed)="isEditModalOpen = false"
+    (updated)="handleUpdate()">
+</app-user-edit-modal>

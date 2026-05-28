@@ -1,0 +1,26 @@
+<div class="kpi-container">
+    <!-- Total Utilisateurs -->
+    <div class="kpi-card total">
+        <div class="icon"><i class="fas fa-database"></i></div>
+        <div class="info">
+            <h3>{{ users.length }}</h3>
+            <p>Total users</p>
+        </div>
+    </div>
+
+    <!-- Stock Critique -->
+    <div class="kpi-card critical">
+        <div class="icon"><i class="fas fa-database"></i></div>
+        <div class="info">
+            <h3>O</h3>
+            <p>Total des commandes</p>
+        </div>
+    </div>
+    <div class="kpi-card critical">
+        <div class="icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="info">
+            <h3>{{ lowStockCount }}</h3>
+            <p>Stock Critique</p>
+        </div>
+    </div>
+</div>

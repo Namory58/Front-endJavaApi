@@ -1,0 +1,98 @@
+/* --- Conteneur et Titre Principal --- */
+.container {
+    max-width: 950px;
+    padding-bottom: 3rem;
+    margin: 0 auto; /* Ajout pour centrer le conteneur */
+}
+
+h2 {
+    font-weight: 800;
+    color: #1a1a1a;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: #1a1a1a; /* Ligne sous le titre en noir aussi */
+    border-radius: 2px;
+}
+
+/* --- Cartes de Commande --- */
+.card {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.card-header {
+    background-color: #fcfcfc;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.25rem 1.5rem;
+}
+
+/* MODIFICATION : Titre de la commande en NOIR */
+.card-header strong {
+    color: #1a1a1a !important; 
+    font-weight: 700;
+}
+
+/* --- Badges de Statut --- */
+.badge {
+    padding: 0.5em 1em;
+    font-weight: 600;
+    font-size: 0.7rem;
+    border-radius: 6px;
+}
+
+.bg-warning { background-color: #fff4e5 !important; color: #b07d00 !important; }
+
+/* --- Table des produits --- */
+.table thead th {
+    color: #adb5bd;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    border-top: none;
+}
+
+.table tbody td {
+    padding: 1rem;
+    color: #444;
+}
+
+/* --- Footer et TOTAL --- */
+.card-footer {
+    background-color: #ffffff;
+    border-top: 1px dashed #dee2e6;
+    padding: 1.25rem 1.5rem;
+}
+
+.card-footer h5 {
+    margin: 0;
+    font-weight: 500;
+    color: #6c757d;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* MODIFICATION : Prix Total en VERT */
+.text-primary {
+    color: #27ae60 !important; 
+    font-weight: 800;
+    font-size: 1.6rem;
+    margin-left: 10px;
+}
+
+/* --- Spinner --- */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}

@@ -1,0 +1,55 @@
+<div class="container mt-5">
+    <!-- Titre Principal de la page -->
+    <div class="mb-5">
+        <h1 class="main-title">Liste des Commandes</h1>
+    </div>
+
+    <!-- Tableau des commandes -->
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>ID Commande</th>
+                        <th>User</th>
+                        <th>Total commande</th>
+                        <th>Articles</th>
+                        <th>Date de commande</th>
+                        <th>Montant Total</th>
+                        <th class="text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let cmd of commandes">
+                        <td class="order-id">#{{ cmd.id }}</td>
+                        <td class="user-id-cell">{{ cmd.userId }}</td>
+                        <td class="user-id-cell">{{ cmd.orderItems.length }}</td>
+                        <td>
+                            <div class="d-flex flex-column">
+                                <span class="fw-semibold text-dark">
+                                    {{ cmd.orderItems[0]?.productName || 'Produit inconnu' }}
+                                </span>
+                                <small class="text-muted" *ngIf="cmd.orderItems.length > 1">
+                                    + {{ cmd.orderItems.length - 1 }} autre(s) article(s)
+                                </small>
+                            </div>
+                        </td>
+                        <td class="text-nowrap text-muted">{{ cmd.orderDate | date:'dd/MM/yyyy HH:mm' }}</td>
+                        <td class="total-amount">
+                            {{ cmd.totalAmount | number:'1.2-2' }} €
+                        </td>
+                        <td class="text-center">
+                            <span class="badge" [ngClass]="{
+                                'bg-warning': cmd.status === 'PENDING',
+                                'bg-success': cmd.status === 'PAID',
+                                'bg-danger': cmd.status === 'CANCELLED'
+                            }">
+                                {{ cmd.status }}
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,32 @@
+<div class="modal-overlay" *ngIf="isOpen" (click)="close()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Importer des produits (JSON)</h3>
+            <button class="btn-close" (click)="close()">&times;</button>
+        </div>
+
+        <div class="p-4">
+            <p style="font-size: 0.9rem; color: #636e72; margin-bottom: 1rem;">
+                Collez ici votre tableau JSON de produits pour une importation massive.
+            </p>
+            
+            <textarea 
+                [(ngModel)]="jsonContent" 
+                class="form-input" 
+                rows="12" 
+                placeholder='[ { "name": "iPhone...", ... } ]'
+                style="font-family: monospace; font-size: 0.8rem; background: #f9f9f9;">
+            </textarea>
+
+            <div class="modal-footer" style="margin-top: 1.5rem;">
+                <button (click)="close()" class="btn-secondary">Annuler</button>
+                <button 
+                    (click)="submitImport()" 
+                    class="btn-success" 
+                    [disabled]="!jsonContent || isLoading">
+                    {{ isLoading ? 'Importation...' : 'Lancer l\'importation' }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

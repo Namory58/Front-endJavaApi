@@ -1,0 +1,122 @@
+/* --- Overlay & Structure (Tes ajouts intégrés) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(4px);
+}
+
+.modal-container {
+    background: white;
+    width: 90%;
+    max-width: 550px;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    position: relative;
+    animation: modalAppear 0.3s ease-out;
+}
+
+/* --- En-tête & Zone de texte --- */
+.modal-header h3 {
+    margin: 0;
+    color: #2d3436;
+}
+
+.btn-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #f1f2f6;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.btn-close:hover {
+    background: #dfe6e9;
+    color: #d63031;
+}
+
+textarea.form-input {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: monospace;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+textarea.form-input:focus {
+    border-color: #00b894;
+}
+
+/* --- Boutons (Corrections demandées) --- */
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Base commune pour les boutons */
+.modal-footer button {
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* Bouton Annuler en ROUGE */
+.btn-secondary {
+    background-color: #ff7675; /* Rouge doux */
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #d63031; /* Rouge plus vif au survol */
+    transform: translateY(-1px);
+}
+
+/* Bouton Importer en VERT */
+.btn-success {
+    background-color: #00b894; /* Vert */
+    color: white;
+}
+
+.btn-success:hover:not(:disabled) {
+    background-color: #00a383;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 184, 148, 0.2);
+}
+
+.btn-success:disabled {
+    background-color: #b2bec3;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Animation d'entrée */
+@keyframes modalAppear {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

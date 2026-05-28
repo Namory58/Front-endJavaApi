@@ -1,0 +1,11 @@
+.cart-container { padding: 20px; max-width: 1000px; margin: auto; }
+.cart-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.cart-table th, .cart-table td { border-bottom: 1px solid #ddd; padding: 15px; text-align: left; }
+.product-info { display: flex; align-items: center; gap: 10px; }
+.product-img { width: 50px; height: 50px; object-fit: cover; }
+.quantity-controls { display: flex; align-items: center; gap: 10px; }
+.btn-qty { padding: 5px 10px; cursor: pointer; border: 1px solid #ccc; background: #f9f9f9; }
+.btn-remove { color: red; background: none; border: none; cursor: pointer; }
+.cart-summary { text-align: right; margin-top: 20px; border-top: 2px solid #333; padding-top: 20px; }
+.btn-checkout { background-color: #28a745; color: white; padding: 10px 20px; border: none; cursor: pointer; font-size: 1.1rem; }
+.btn-clear { background-color: #dc3545; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; }

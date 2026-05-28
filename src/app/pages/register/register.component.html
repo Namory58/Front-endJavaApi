@@ -1,0 +1,54 @@
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Inscription</h2>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmitRegister()">
+
+            @if (errorMessage) {
+            <p class="global-error" aria-live="polite">{{ errorMessage }}</p>
+            }
+
+            @if (successMessage) {
+            <p class="global-success" aria-live="polite">{{ successMessage }}</p>
+            }
+
+            <div class="form-group">
+                <label for="username">Prénom</label>
+                <input type="text" id="username" formControlName="username" placeholder="Votre prénom">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" formControlName="email" placeholder="exemple@mail.com">
+                @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+                <small class="error-text">Email invalide</small>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <div class="password-wrapper">
+                    <input [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password"
+                        placeholder="••••••••">
+
+                    <span class="toggle-password" (click)="togglePasswordVisibility()" role="button">
+                        {{ showPassword ? 'Masquer' : 'Afficher' }}
+                    </span>
+                </div>
+                @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+                <small class="error-text">Minimum 12 caractères requis</small>
+                }
+            </div>
+
+            <button type="submit" [disabled]="registerForm.invalid" class="btn-submit">
+                S'inscrire
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Déjà un compte ? <a routerLink="/login">Se connecter</a></p>
+        </div>
+    </div>
+</div>

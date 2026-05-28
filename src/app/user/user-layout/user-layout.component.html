@@ -1,0 +1,44 @@
+<header class="banner-header">
+    <div class="logo-group" [routerLink]="isLoggedIn ? '/home/user/' + userId : '/home'" style="cursor: pointer;">
+        <h3>Mon shop</h3>
+    </div>
+
+    <nav class="nav-links">
+        <a [routerLink]="isLoggedIn ? '/home/user/' + userId : '/home'" routerLinkActive="active">
+            Nos produits
+        </a>
+
+        @if (isLoggedIn) {
+        <a routerLink="/my-orders" routerLinkActive="active">Mes commandes</a>
+        }
+    </nav>
+
+    <div class="auth-section">
+        <div class="cart-wrapper" routerLink="/cart" style="cursor: pointer;">
+            <i class="fas fa-shopping-cart cart-icon"></i>
+            @if (cartCount > 0) {
+            <span class="cart-badge">{{ cartCount }}</span>
+            }
+        </div>
+
+        @if (!isLoggedIn) {
+        <div class="auth-buttons">
+            <button class="btn-login" routerLink="/login">Connexion</button>
+            <button class="btn-register" routerLink="/register">S'inscrire</button>
+        </div>
+        } @else {
+        <div class="user-profile">
+            <div class="avatar-letter" [routerLink]="'/profile/user/' + userId">
+                {{ userInitial }}
+            </div>
+            <button (click)="logout()" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Déconnexion
+            </button>
+        </div>
+        }
+    </div>
+</header>
+
+<main class="main-content">
+    <router-outlet></router-outlet>
+</main>

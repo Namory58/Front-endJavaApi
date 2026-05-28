@@ -1,0 +1,31 @@
+<div class="product-card" [class.is-out-of-stock]="produit.stockQuantity === 0" *ngIf="produit">
+
+    <div class="badge" *ngIf="produit.category">
+        {{ produit.category.name }}
+        
+        <span *ngIf="produit.stockQuantity === 0" style="color: #e74c3c; margin-left: 5px;">
+            (Rupture)
+        </span>
+        
+        <span *ngIf="produit.stockQuantity > 0 && produit.stockQuantity <= 5" style="color: #f39c12; margin-left: 5px;">
+            (Plus que {{ produit.stockQuantity }})
+        </span>
+    </div>
+
+    <img [src]="produit.lienImage" [alt]="produit.name" class="product-img">
+
+    <div class="product-info">
+        <h4>{{ produit.name }}</h4>
+        <p class="description">{{ produit.description }}</p>
+
+        <div class="footer-card">
+            <span class="price">{{ produit.price }} €</span>
+            <button 
+                class="btn-add" 
+                [disabled]="produit.stockQuantity === 0" 
+                (click)="onAddToCart(produit)">
+                {{ produit.stockQuantity === 0 ? 'Indisponible' : 'Ajouter au panier' }}
+            </button>
+        </div>
+    </div>
+</div>

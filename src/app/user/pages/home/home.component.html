@@ -1,0 +1,56 @@
+<div class="home-wrapper">
+    <div class="search-section">
+        <div class="search-container">
+            <div class="filter-group">
+                <label for="catSelect">Catégorie :</label>
+                <select #catSelect id="catSelect" class="search-type-select"
+                    (change)="triggerCombinedSearch(searchInput.value, catSelect.value)">
+                    <option value="">Toutes les catégories</option>
+                    <option *ngFor="let cat of (categories$ | async)" [value]="cat.name">
+                        {{ cat.name }} </option>
+                </select>
+            </div>
+
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input #searchInput type="text" placeholder="Rechercher un produit par son nom..."
+                    (input)="triggerCombinedSearch(searchInput.value, catSelect.value)">
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="produits$ | async as produits; else loading">
+
+        <div class="product-container" *ngIf="produits.length > 0; else noProducts">
+            <div *ngFor="let p of produits" [routerLink]="['/produit/detail', p.id]" class="product-card-clickable">
+                <app-produits-item [produit]="p"></app-produits-item>
+            </div>
+        </div>
+
+        <div class="pagination-container" *ngIf="produits.length > 0">
+            <button class="btn-pager" (click)="pagePrecedente()" [disabled]="pageActuelle === 0">
+                Précédent
+            </button>
+            <span class="page-info">Page {{ pageActuelle + 1 }}</span>
+            <button class="btn-pager" (click)="pageSuivante()" [disabled]="estDernierePage">
+                Suivant
+            </button>
+        </div>
+
+        <ng-template #noProducts>
+            <div class="empty-state">
+                <i class="fas fa-box-open"></i>
+                <p>Aucun produit trouvé pour cette recherche.</p>
+                <button class="btn-link" (click)="resetSearch(searchInput, catSelect)">Voir tous les produits</button>
+            </div>
+        </ng-template>
+
+    </ng-container>
+
+    <ng-template #loading>
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Chargement des produits...</p>
+        </div>
+    </ng-template>
+</div>

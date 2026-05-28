@@ -1,0 +1,129 @@
+/* --- CONTENEUR PRINCIPAL --- */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    background-color: #fff; 
+    padding: 20px;
+}
+
+/* --- LA CARTE DE PROFIL --- */
+.auth-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e0e0e0; /* GRIS NEUTRE */
+    overflow: hidden;
+}
+
+/* --- HEADER DE LA CARTE --- */
+.auth-header {
+    padding: 1.5rem;
+    background-color: #fff;
+    border-bottom: 1px solid #e0e0e0; /* GRIS NEUTRE */
+    text-align: center;
+}
+
+.auth-header h2 {
+    margin: 0;
+    color: #333;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* --- CONTENU DU PROFIL --- */
+.profile-content {
+    padding: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* Boîtes d'information (Inputs) */
+.info-box {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid #e0e0e0; /* BORDURE GRISE NEUTRE ICI AUSSI */
+    border-radius: 4px;
+    padding: 12px 15px;
+    min-height: 45px;
+    gap: 12px;
+}
+
+.info-box i {
+    color: #999; /* GRIS CLAIR */
+    font-size: 1.1rem;
+}
+
+.info-box span {
+    color: #333;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Mot de passe */
+.password-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.toggle-password {
+    font-size: 13px;
+    font-weight: 500;
+    color: #777;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    border-bottom: 1px solid #ccc;
+}
+
+.toggle-password:hover {
+    color: #000;
+    border-bottom-color: #000;
+}
+
+/* --- ACTIONS (BOUTON) --- */
+.profile-actions {
+    padding: 0 2rem 2rem;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #333;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #333;
+    color: white;
+    transition: all 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: #000;
+}
+
+/* --- FOOTER --- */
+.auth-footer {
+    padding: 1rem;
+    text-align: center;
+    border-top: 1px solid #e0e0e0; /* GRIS NEUTRE */
+    font-size: 13px;
+    color: #888;
+}

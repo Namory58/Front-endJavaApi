@@ -1,0 +1,41 @@
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Mon Profil</h2>
+        </div>
+
+        <div class="profile-content">
+            <!-- Nom d'utilisateur -->
+            <div class="form-group">
+                <label>Nom d'utilisateur</label>
+                <div class="info-box">
+                    <i class="fas fa-user"></i>
+                    <span>{{ currentUser?.username }}</span>
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label>Adresse Email</label>
+                <div class="info-box">
+                    <i class="fas fa-envelope"></i>
+                    <span>{{ currentUser?.email }}</span>
+                </div>
+            </div>
+
+            <!-- Rôle (Optionnel, basé sur ton JSON) -->
+            <div class="form-group">
+                <label>Rôle</label>
+                <div class="info-box">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>{{ currentUser?.roles?.[0]?.name }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-footer">
+            <!-- Si tu n'as pas de date de création dans ton JSON, tu peux mettre un texte statique ou supprimer -->
+            <p> Reference user: <strong>#{{ currentUser?.id }}</strong></p>
+        </div>
+    </div>
+</div>

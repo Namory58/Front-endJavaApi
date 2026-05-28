@@ -1,0 +1,171 @@
+/* --- 1. Variables Globales --- */
+:root {
+    --primary-brown: #4e342e;    /* Marron profond */
+    --accent-gold: #d4a373;     /* Or/Sable */
+    --light-beige: #f5ebe0;     /* Fond très clair */
+    --text-white: #ffffff;     /* Vert pour le logo */
+    --logout-red: #e74c3c;      /* Rouge pour la déconnexion */
+}
+
+/* --- 2. Structure Générale --- */
+button {
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* --- 3. Header --- */
+.banner-header {
+    background-color: var(--primary-brown);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 6%;
+    color: var(--text-white);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo-group h3 {
+    color: #27ae60;;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- 4. Liens de Navigation --- */
+.nav-links a {
+    color: var(--light-beige);
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent-gold);
+}
+
+.nav-links a.active {
+    color: var(--accent-gold);
+    font-weight: 700;
+    border-bottom: 2px solid var(--accent-gold);
+}
+
+/* --- 5. Auth Section & Profil --- */
+.auth-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Avatar stylisé */
+.avatar-letter {
+    background-color: var(--accent-gold);
+    color: var(--primary-brown);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.avatar-letter:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* --- 6. Panier & Badge --- */
+.cart-wrapper {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.cart-icon {
+    font-size: 1.4rem;
+    color: var(--light-beige);
+    transition: color 0.3s;
+}
+
+.cart-wrapper:hover .cart-icon {
+    color: var(--accent-gold);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: #e74c3c; /* Rouge pour le badge */
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+    min-width: 18px; /* min-width au lieu de width pour les nombres > 9 */
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1.5px solid var(--primary-brown);
+}
+
+/* --- 7. Boutons --- */
+.btn-login {
+    background: transparent !important;
+    border: 1px solid var(--accent-gold) !important;
+    color: var(--accent-gold) !important;
+    padding: 8px 20px;
+    border-radius: 5px;
+}
+
+.btn-login:hover {
+    background-color: rgba(212, 163, 115, 0.1) !important;
+    transform: translateY(-1px);
+}
+
+.btn-register {
+    background-color: var(--accent-gold) !important;
+    border: none !important;
+    color: var(--primary-brown) !important;
+    padding: 8px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn-register:hover {
+    background-color: #c29264 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.btn-logout {
+    background-color: transparent;
+    color: var(--logout-red);
+    border: 1.5px solid var(--logout-red);
+    padding: 6px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-logout:hover {
+    background-color: var(--logout-red);
+    color: white;
+}

@@ -1,0 +1,155 @@
+/* Variables pour faciliter la maintenance */
+:root {
+    --primary-brown: #4e342e;    /* Marron Chocolat */
+    --accent-gold: #d4a373;     /* Or / Sable */
+    --light-beige: #f5ebe0;     /* Fond de page */
+    --white: #ffffff;
+}
+
+/* Header principal */
+.banner-header {
+    background-color: var(--primary-brown);
+    display: flex;
+    justify-content: space-between; /* Espace entre Logo, Liens et Auth */
+    align-items: center;
+    padding: 0.8rem 5%;
+    height: 70px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Groupe Logo */
+.logo-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.logo-group img {
+    height: 45px; /* Taille du logo ajustée */
+    width: auto;
+}
+
+.logo-group h3 {
+    color: var(--white);
+    margin: 0;
+    font-family: 'Playfair Display', serif; /* Optionnel : une police élégante */
+    font-size: 1.5rem;
+}
+
+/* Navigation centrale */
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    padding: 5px 0;
+}
+
+.nav-links a:hover {
+    color: var(--accent-gold);
+}
+
+.nav-links a.active {
+    color: var(--accent-gold);
+    border-bottom: 2px solid var(--accent-gold);
+}
+
+/* Section Authentification / Profil */
+.auth-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* Bouton Connexion (Style contouré) */
+.btn-login {
+    background: transparent;
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    padding: 8px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background: rgba(212, 163, 115, 0.1);
+}
+
+/* Bouton Inscription (Plein) */
+.btn-register {
+    background: var(--accent-gold);
+    border: none;
+    color: var(--primary-brown);
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-register:hover {
+    background: #c29264;
+}
+
+/* Avatar utilisateur connecté */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar-letter {
+    background: var(--accent-gold);
+    color: var(--primary-brown);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.avatar-letter:hover {
+    border-color: var(--white);
+}
+
+.btn-logout {
+    background: none;
+    border: none;
+    color: var(--white);
+    text-decoration: underline;
+    font-size: 0.9rem;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.btn-logout:hover {
+    opacity: 1;
+}
+
+/* Zone de contenu pour ne pas coller au header */
+.main-content {
+    background-color: var(--light-beige);
+    min-height: calc(100vh - 70px);
+    padding: 2rem 5%;
+}

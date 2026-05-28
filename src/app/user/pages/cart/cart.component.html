@@ -1,0 +1,60 @@
+<div class="cart-container">
+    <h2>Votre Panier</h2>
+
+    <!-- Cas où le panier est vide -->
+    <div *ngIf="items.length === 0" class="empty-cart">
+        <p>Votre panier est actuellement vide.</p>
+        <a routerLink="/produits" class="btn-primary">Continuer mes achats</a>
+    </div>
+
+    <!-- Table des produits -->
+    <div *ngIf="items.length > 0">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Produit</th>
+                    <th>Prix</th>
+                    <th>Quantité</th>
+                    <th>Sous-total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of items; let i = index">
+                    <td>
+                        <div class="product-info">
+                            <!-- Si tu as une image dans ton modèle Produit -->
+                            <img [src]="item.lienImage" [alt]="item.name" class="product-img" *ngIf="item.lienImage">
+                            <span>{{ item.name }}</span>
+                            
+                        </div>
+                    </td>
+                    <td>{{ item.price | currency:'EUR' }}</td>
+                    <td>
+                        <div class="quantity-controls">
+                            <button (click)="decreaseQty(i)" class="btn-qty">-</button>
+                            <span class="qty-value">{{ item.stockQuantity }}</span>
+                            <button (click)="increaseQty(i)" class="btn-qty">+</button>
+                        </div>
+                    </td>
+                    <td>{{ (item.price * item.stockQuantity) | currency:'EUR' }}</td>
+                    <td>
+                        <button (click)="removeItem(i)" class="btn-remove">Supprimer</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Résumé et Total -->
+        <div class="cart-summary">
+            <div class="total-section">
+                <h3>Total: <span class="total-amount">{{ getTotal() | currency:'EUR' }}</span></h3>
+            </div>
+
+            <div class="cart-actions">
+                <button (click)="clearCart()" class="btn-clear">Vider le panier</button>
+                <button  (click)="AddCommande()"      class="btn-checkout">Valider la commande</button>
+            </div>
+        </div>
+    </div>
+</div>

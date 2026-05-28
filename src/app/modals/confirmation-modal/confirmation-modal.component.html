@@ -1,0 +1,21 @@
+<div class="modal-overlay" *ngIf="isOpen" (click)="onClose()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h3>{{ title }}</h3>
+            <button class="btn-close" (click)="onClose()">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <p>{{ message }}</p>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn-secondary" (click)="onClose()">
+                {{ cancelText }}
+            </button>
+            <button [class]="isDanger ? 'btn-danger' : 'btn-primary'" (click)="onConfirm()">
+                {{ confirmText }}
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,109 @@
+<div class="home-wrapper" *ngIf="!isLoading && produit">
+
+    <div class="product-detail-card">
+        
+        <!-- IMAGE -->
+        <div class="image-container">
+
+            <div class="badge-glass" *ngIf="produit.category">
+                <i class="fas fa-tag"></i> {{ produit.category.name }}
+            </div>
+
+            <div class="img-reveal-wrapper">
+                <img [src]="produit.lienImage" [alt]="produit.name" class="detail-img">
+            </div>
+
+        </div>
+
+        <!-- INFOS -->
+        <div class="product-info-detail">
+
+            <div class="content-inner">
+
+                <header>
+                    <h4>{{ produit.name }}</h4>
+                    <div class="price-detail">
+                        {{ produit.price }}<span>€</span>
+                    </div>
+                </header>
+
+                <div class="separator"></div>
+
+                <div class="description-detail">
+                    <label>
+                        <i class="fas fa-info-circle"></i> Description
+                    </label>
+                    <p>{{ produit.description }}</p>
+                </div>
+
+                <!-- STOCK -->
+                <div class="stock-container">
+                    <div class="stock-header">
+                        <span class="stock-status">
+                            {{ produit.stockQuantity > 0 ? 'En stock' : 'Rupture' }}
+                        </span>
+                        <span class="stock-count">
+                            {{ produit.stockQuantity }} restants
+                        </span>
+                    </div>
+
+                    <div class="stock-bar-bg">
+                        <div class="stock-bar-fill"
+                             [style.width.%]="(produit.stockQuantity / 200) * 100">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOUTON -->
+                <button
+                    class="btn-add-detail"
+                    [disabled]="produit.stockQuantity === 0"
+                    (click)="addToCart()">
+
+                    <i class="fas fa-shopping-basket"></i>
+                    Ajouter au panier
+
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PRODUITS SIMILAIRES -->
+    <div class="similar-products-section"
+         *ngIf="produitsSimilaires.length >0">
+
+        <h3 class="section-title">Produits similaires</h3>
+
+        <div class="similar-grid">
+
+            <div class="similar-card"
+                 *ngFor="let item of produitsSimilaires"
+                 [routerLink]="['/produit/detail', item.id]">
+
+                <div class="similar-img-wrapper">
+                    <img [src]="item.lienImage" [alt]="item.name">
+                </div>
+
+                <div class="similar-info">
+                    <span class="similar-cat">
+                        {{ item.category?.name }}
+                    </span>
+
+                    <p class="similar-name">
+                        {{ item.name }}
+                    </p>
+
+                    <span class="similar-price">
+                        {{ item.price }}€
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

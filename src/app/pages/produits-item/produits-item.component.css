@@ -1,0 +1,198 @@
+.product-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 300px;
+    /* Un peu plus large que l'image pour les marges */
+
+    background-color: #ffffff;
+
+    border-radius: 25px;
+
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+
+    overflow: hidden;
+
+    position: relative;
+
+    transition: transform 0.3s ease;
+
+    margin: 10px;
+
+}
+
+
+
+.product-card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+
+
+/* Le badge de catégorie */
+
+.badge {
+
+    position: absolute;
+
+    top: 20px;
+
+    left: 20px;
+
+    background-color: rgba(255, 255, 255, 0.9);
+
+    padding: 5px 12px;
+
+    border-radius: 15px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    z-index: 1;
+
+    color: #333;
+
+}
+
+
+
+/* L'image centrée selon tes critères */
+
+.product-img {
+
+    height: 260px;
+
+    width: 275px;
+
+    object-fit: cover;
+
+    border-radius: 25px;
+
+    margin: 0 auto;
+
+    padding: 14px;
+
+}
+
+
+
+/* Conteneur d'informations */
+
+.product-info {
+
+    padding: 0 20px 20px 20px;
+
+}
+
+
+
+.product-info h4 {
+    font-size: 20px;          /* Un peu plus grand pour l'impact */
+    font-weight: 800;         /* Très gras (Extra-bold) comme sur l'image */
+    margin: 0 0 12px 0;       /* Plus d'espace avec la description */
+    color: #2d3436;
+    text-align: left;
+    line-height: 1.2;         /* Interligne serré pour les titres */
+    
+    /* Gestion des noms trop longs (Tronquage à 1 ligne) */
+    display: -webkit-box;
+    -webkit-line-clamp: 1;    /* On limite le titre à une seule ligne */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 24px;             /* Hauteur fixe pour l'alignement parfait des cartes entre elles */
+}
+
+
+
+.description {
+    font-size: 13px;
+    color: #636e72;
+    margin-bottom: 15px;
+
+    /* 1. Bloc magique pour les points de suspension sur plusieurs lignes */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Limite strictement à 2 lignes */
+    -webkit-box-orient: vertical;
+
+    /* 2. Cache ce qui dépasse et ajoute les pointillés */
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    /* 3. Hauteur fixe indispensable pour ne pas décaler les boutons */
+    height: 36px;
+    line-height: 1.4;
+    /* (1.4 * 13px = ~18px par ligne) */
+
+    /* 4. Sécurité pour les mots ultra-longs */
+    word-break: break-word;
+}
+
+
+
+/* Pied de carte avec prix et bouton */
+
+.footer-card {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+
+.price {
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    color: #27ae60;
+
+}
+
+
+
+.btn-add {
+
+    background-color: #2d3436;
+
+    color: white;
+
+    border: none;
+
+    padding: 8px 15px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    transition: background 0.2s;
+
+}
+
+
+
+.btn-add:hover {
+    background-color: #000;
+
+}
+.btn-add:disabled {
+    background-color: #bdc3c7 !important; /* Gris clair */
+    color: #ffffff;
+    cursor: not-allowed; /* Curseur "interdit" */
+    transform: none !important; /* Désactive l'effet de survol/zoom */
+    opacity: 0.6;
+    filter: grayscale(100%);
+    box-shadow: none;
+}

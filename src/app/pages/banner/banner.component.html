@@ -1,0 +1,33 @@
+<div class="banner-header">
+    <div class="logo-group">
+        <img src="logo.png" alt="Logo">
+        <h3>HoppingApp</h3>
+    </div>
+
+    <nav class="nav-links">
+        <a routerLink="home">Nos produits</a>
+        <a routerLink="home">Mes commandes</a>
+    </nav>
+
+    <div class="auth-section">
+        @if (!isLoggedIn) {
+        <div class="auth-buttons">
+            <a routerLink="/login">
+                <button class="btn-login">Connexion</button>
+            </a>
+            <a routerLink="/register">
+                <button class="btn-register">S'inscrire</button>
+            </a>
+
+
+        </div>
+        } @else {
+        <div class="user-profile">
+            <div class="avatar-letter">
+                {{ userInitial }}
+            </div>
+            <button (click)="logout()" class="btn-logout">Déconnexion</button>
+        </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,137 @@
+<div class="product-admin-container">
+    <!-- Notifications -->
+    <div class="alert alert-success" *ngIf="messageSucces">
+        <i class="fas fa-check-circle"></i> {{ messageSucces }}
+    </div>
+
+    <ng-container *ngIf="produits$ | async as produitsList; else initialLoading">
+
+        <header class="content-header">
+            <div class="header-titles">
+                <h1>Gestion du Catalogue</h1>
+                <p>Total : {{ totalElements }} produits (Page {{ pageActuelle + 1 }})</p>
+            </div>
+
+            <div class="header-actions">
+                <!-- Filtre Rapide : Stock Critique -->
+                <button class="btn-filter-warning" 
+                        [class.active]="filterCritical" 
+                        (click)="toggleCriticalFilter()">
+                    <i class="fas" [ngClass]="filterCritical ? 'fa-times' : 'fa-exclamation-triangle'"></i>
+                    {{ filterCritical ? 'Afficher Tout' : 'Stock Critique (< 4)' }}
+                </button>
+
+                <button class="btn-secondary" (click)="isImportModalOpen = true">
+                    <i class="fas fa-upload"></i> Importer JSON
+                </button>
+                
+                <button class="btn-primary" (click)="onAdd()">
+                    <i class="fas fa-plus"></i> Nouveau Produit
+                </button>
+            </div>
+        </header>
+
+        <div class="table-card">
+            <div class="loading-overlay" *ngIf="isLoading">
+                <div class="spinner"></div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Nom & Réf.</th>
+                        <th>Catégorie</th>
+                        <th>Prix</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Utilisation de la liste filtrée si le filtre est actif -->
+                    <tr *ngFor="let p of (filterCritical ? filterCriticalProducts(produitsList) : produitsList)">
+                        <td class="img-cell">
+                            <img [src]="p.lienImage || 'assets/placeholder.png'" [alt]="p.name">
+                        </td>
+                        <td>
+                            <div class="product-info">
+                                <span class="p-name">{{ p.name }}</span>
+                                <span class="p-sku">ID: #{{ p.id }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge-category">{{ p.category?.name || 'Non classé' }}</span>
+                        </td>
+                        <td class="price-cell">{{ p.price | currency:'EUR':'symbol':'1.2-2' }}</td>
+                        <td>
+                            <!-- Logique de badge de stock améliorée -->
+                            <span class="stock-badge" [ngClass]="{
+                                'critical-stock': p.stockQuantity < 4 && p.stockQuantity > 0,
+                                'out-of-stock': p.stockQuantity <= 0,
+                                'low-stock': p.stockQuantity >= 4 && p.stockQuantity <= 10,
+                                'in-stock': p.stockQuantity > 10
+                            }">
+                                <i class="fas fa-exclamation-circle" *ngIf="p.stockQuantity < 4"></i>
+                                {{ p.stockQuantity ?? 0 }} en stock
+                            </span>
+                        </td>
+                        <td class="actions">
+                            <button class="btn-action edit" (click)="onEdit(p.id)" title="Modifier">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-action delete" (click)="onDeleteRequest(p.id)" title="Supprimer">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+
+                    <!-- État vide -->
+                    <tr *ngIf="produitsList.length === 0 && !isLoading">
+                        <td colspan="6" class="empty-state">Aucun produit trouvé dans cette section.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <footer class="table-footer">
+                <div class="pagination-info">Page {{ pageActuelle + 1 }}</div>
+                <div class="pagination-controls" *ngIf="!filterCritical">
+                    <button class="btn-pagination" [disabled]="pageActuelle === 0 || isLoading"
+                        (click)="changerPage(pageActuelle - 1)">
+                        <i class="fas fa-chevron-left"></i> Précédent
+                    </button>
+                    <button class="btn-pagination" [disabled]="estDernierePage || isLoading"
+                        (click)="changerPage(pageActuelle + 1)">
+                        Suivant <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="pagination-info" *ngIf="filterCritical">
+                    <em>Mode filtrage : pagination désactivée</em>
+                </div>
+            </footer>
+        </div>
+    </ng-container>
+
+    <ng-template #initialLoading>
+        <div class="empty-state-container">
+            <div class="spinner"></div>
+            <p>Chargement du catalogue...</p>
+        </div>
+    </ng-template>
+</div>
+
+<!-- Modales -->
+<app-confirmation-modal [isOpen]="showDeleteModal" title="Confirmation"
+    message="Voulez-vous vraiment supprimer ce produit ?" (confirmed)="handleConfirmDelete()" (closed)="closeModal()">
+</app-confirmation-modal>
+
+<app-product-edit-modal [isOpen]="isEditModalOpen" [product]="selectedProduct"
+    [categories]="(categories$ | async) || []" (closed)="closeModal()" (updated)="handleUpdate($event)">
+</app-product-edit-modal>
+
+<app-product-add-modal [isOpen]="isAddModalOpen" [categories]="(categories$ | async) || []"
+    (created)="handleCreate($event)" (closed)="isAddModalOpen = false">
+</app-product-add-modal>
+
+<app-product-import-modal [isOpen]="isImportModalOpen" (imported)="handleImportSuccess($event)"
+    (closed)="isImportModalOpen = false">
+</app-product-import-modal>

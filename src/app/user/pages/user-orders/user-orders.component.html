@@ -1,0 +1,61 @@
+<div class="container mt-4">
+    <h2 class="mb-4">Historique de mes commandes</h2>
+
+    <!-- État de chargement -->
+    @if (loading) {
+    <div class="text-center">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p>Chargement de vos commandes...</p>
+    </div>
+    }
+
+    <!-- Gestion des erreurs -->
+    @if (errorMessage) {
+    <div class="alert alert-danger">{{ errorMessage }}</div>
+    }
+
+    <!-- Liste des commandes -->
+    @if (!loading && orders.length > 0) {
+    @for (order of orders; track order.id) {
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><strong>Commande #{{ order.id }}</strong> du {{ order.orderDate | date:'dd/MM/yyyy HH:mm' }}</span>
+            <span class="badge" [ngClass]="{
+            'bg-warning': order.status === 'PENDING',
+            'bg-info': order.status === 'PROCESSING',
+            'bg-success': order.status === 'DELIVERED'
+          }">{{ order.status }}</span>
+        </div>
+
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Prix Unitaire</th>
+                        <th>Quantité</th>
+                        <th class="text-end">Sous-total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (item of order.orderItems; track item.id) {
+                    <tr>
+                        <td>{{ item.productName }}</td>
+                        <td>{{ item.price | currency:'EUR' }}</td>
+                        <td>x{{ item.quantity }}</td>
+                        <td class="text-end">{{ (item.price * item.quantity) | currency:'EUR' }}</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-footer text-end">
+            <h5>Total : <span class="text-primary">{{ order.totalAmount | currency:'EUR' }}</span></h5>
+        </div>
+    </div>
+    }
+    } @else if (!loading && !errorMessage) {
+    <div class="alert alert-info">Vous n'avez pas encore passé de commande.</div>
+    }
+</div>

@@ -1,0 +1,36 @@
+.banner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #cddcd3;
+    background-color: #fff;
+}
+.banner-header .logo-section {
+    display: flex;
+    align-items: center;
+}
+.banner-header .logo-section img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+.banner-header .logo-section h3 {
+    font-size: 1.5rem;
+    margin-left: 15px;
+    color: #1b5e20;
+    font-weight: bold;
+}
+.banner-header .nav-links a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #1b5e20;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.banner-header .nav-links a:hover,
+.banner-header .nav-links a.active {
+    color: #66bb6a;
+    border-bottom: 2px solid #66bb6a;
+}

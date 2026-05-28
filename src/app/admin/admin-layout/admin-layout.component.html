@@ -1,0 +1,45 @@
+<div class="admin-container">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h3>Admin Panel</h3>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a [routerLink]="['/admin/dashboard', currentUser?.id]" routerLinkActive="active" class="nav-item">
+                <i class="fas fa-chart-line"></i> <span>Dashboard</span>
+            </a>
+
+            <a [routerLink]="['/admin/products',currentUser?.id]" routerLinkActive="active" class="nav-item">
+                <i class="fas fa-box"></i> <span>Produits</span>
+            </a>
+
+            <a [routerLink]="['/admin/orders',currentUser?.id]" routerLinkActive="active" class="nav-item">
+                <i class="fas fa-shopping-cart"></i> <span>Commandes</span>
+            </a>
+
+            <a [routerLink]="['/admin/users',currentUser?.id]" routerLinkActive="active" class="nav-item">
+                <i class="fas fa-users-cog"></i> <span>Utilisateurs</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button (click)="onLogout()" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Déconnexion
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <h2>Gestion du Magasin</h2>
+            <div class="user-info">
+                <span>Bienvenue, <strong>{{ currentUser.username }}</strong></span>
+                <div class="status-indicator"></div>
+            </div>
+        </header>
+
+        <section class="content-area">
+            <router-outlet></router-outlet>
+        </section>
+    </main>
+</div>
